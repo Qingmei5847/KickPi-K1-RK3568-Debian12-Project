@@ -1,0 +1,62 @@
+ M buildroot/configs/rockchip_rk3568_recovery_defconfig
+ M buildroot/utils/brmake
+ M debian/overlay/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+ M debian/overlay/usr/bin/usbdevice
+ M debian/scripts/rkstage0/03-sys-storage/00-run.sh
+ M device/rockchip/.chips/rk3566_rk3568/rockchip_rk3568_kickpi_k1_debian_defconfig
+ M device/rockchip/common/scripts/build.sh
+ M external/recovery/default_recovery_ui.c
+ M external/recovery/minui/graphics.c
+ M external/recovery/minui/graphics.h
+ M external/recovery/minui/graphics_drm.c
+ M external/recovery/minui/resources.c
+ M external/recovery/recovery.c
+ M external/recovery/recovery_ui.h
+ M external/recovery/recovery_version.h
+ M external/recovery/res/images/icon_error.png
+ M external/recovery/res/images/icon_installing.png
+ M external/recovery/rkupdate.c
+ M external/recovery/ui.c
+ M external/recovery/update_engine/main.c
+ M external/rkscript/usbdevice
+ M external/rkupdate/RKAndroidDevice.cpp
+ M external/rkupdate/main.cpp
+ M kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi
+ M kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-k1-linux.dts
+ M kernel/arch/arm64/boot/dts/rockchip/rk3568-linux.dtsi
+ M kernel/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+ M kernel/arch/arm64/configs/rockchip_linux_defconfig
+ M kernel/drivers/gpu/drm/drm_ioctl.c
+ M kernel/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+ M kernel/drivers/gpu/drm/panfrost/panfrost_device.c
+ M kernel/drivers/gpu/drm/panfrost/panfrost_gpu.c
+?? buildroot/package/glibc/2.37-2-g9f8513dc64119a424b312db97cef5d87d376defa/0002-manual-run-makeinfo-under-UTF-8-locale.patch
+?? buildroot/package/pkgconf/0003-libpkgconf-do-not-escape-non-ASCII-bytes-in-fragment_quote.patch
+?? buildroot/utils/brmake.bak-0928
+?? debian/overlay/etc/init.d/.usb_config
+?? debian/overlay/etc/lightdm/
+?? debian/overlay/usr/bin/adbd
+?? debian/overlay/usr/bin/psplash
+?? debian/overlay/usr/share/backgrounds/
+?? device/rockchip/.chips/rk3566_rk3568/rockchip_rk3568_kickpi_k1_debian_defconfig.bak
+?? device/rockchip/.chips/rk3566_rk3568/rockchip_rk3568_kickpi_k1_debian_defconfig.bak-0928
+?? external/recovery/default_recovery_ui.c.bak-0928
+?? external/recovery/recovery.c.bak-0928
+?? external/recovery/recovery_ui.h.bak-0928
+?? external/recovery/res/_bak_orig/
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi.bak-1009
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi.bak-1011
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi.bak-1011b
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi.bak-1012-stage2pre
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-k1-linux.dts.bak-1028
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568-linux.dtsi.bak-1004
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568-linux.dtsi.bak-1010
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568-linux.dtsi.bak-1012
+?? kernel/arch/arm64/boot/dts/rockchip/rk3568.dtsi.bak-1019
+?? kernel/arch/arm64/configs/rockchip_linux_defconfig.bak-1009
+?? kernel/arch/arm64/configs/rockchip_linux_defconfig.bak-1010
+?? kernel/arch/arm64/configs/rockchip_linux_defconfig.bak-1019c
+?? kernel/drivers/gpu/drm/drm_ioctl.c.bak-1019b
+?? kernel/drivers/gpu/drm/panfrost/panfrost_devfreq.c.bak-1019
+?? kernel/drivers/gpu/drm/panfrost/panfrost_device.c.bak-1019
+?? kernel/drivers/gpu/drm/panfrost/panfrost_gpu.c.bak-1019

@@ -1,0 +1,2734 @@
+diff --git a/buildroot/configs/rockchip_rk3568_recovery_defconfig b/buildroot/configs/rockchip_rk3568_recovery_defconfig
+index 8b143c5fa9..ffe495a7d3 100644
+--- a/buildroot/configs/rockchip_rk3568_recovery_defconfig
++++ b/buildroot/configs/rockchip_rk3568_recovery_defconfig
+@@ -1,3 +1,34 @@
+ #include "base/base.config"
+ #include "base/recovery.config"
+ #include "chips/rk3566_rk3568_aarch64.config"
++BR2_BACKUP_SITE="https://sources.buildroot.net"
++# BR2_PACKAGE_ARMBIAN_FIRMWARE is not set
++BR2_PACKAGE_CA_CERTIFICATES=y
++BR2_PACKAGE_DDRESCUE=y
++BR2_PACKAGE_DROPBEAR=y
++BR2_PACKAGE_E2FSPROGS_DEBUGFS=y
++BR2_PACKAGE_EXFATPROGS=y
++BR2_PACKAGE_FILE=y
++BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_5_10=y
++BR2_PACKAGE_IW=y
++BR2_PACKAGE_LIBCURL_CURL=y
++BR2_PACKAGE_LM_SENSORS=y
++BR2_PACKAGE_LSHW=y
++BR2_PACKAGE_MMC_UTILS=y
++BR2_PACKAGE_NTFS_3G=y
++BR2_PACKAGE_NTFS_3G_NTFSPROGS=y
++BR2_PACKAGE_PCIUTILS=y
++BR2_PACKAGE_PV=y
++BR2_PACKAGE_RSYNC=y
++BR2_PACKAGE_STRACE=y
++BR2_PACKAGE_SYSSTAT=y
++BR2_PACKAGE_UNRAR=y
++BR2_PACKAGE_USBUTILS=y
++BR2_PACKAGE_WIRELESS_REGDB=y
++BR2_PACKAGE_WPA_SUPPLICANT=y
++BR2_PACKAGE_WPA_SUPPLICANT_CLI=y
++BR2_PACKAGE_WPA_SUPPLICANT_PASSPHRASE=y
++BR2_PRIMARY_SITE="https://mirrors.nju.edu.cn/buildroot"
++BR2_TARGET_GENERIC_HOSTNAME="rk3568"
++BR2_TARGET_GENERIC_ISSUE="Welcome to RK3568 Recovery"
++BR2_TARGET_GENERIC_ROOT_PASSWD="inkysky"
+diff --git a/buildroot/utils/brmake b/buildroot/utils/brmake
+index 5bc7ede96c..3186fe2046 100755
+--- a/buildroot/utils/brmake
++++ b/buildroot/utils/brmake
+@@ -12,7 +12,10 @@ main() {
+ 
+     start=${SECONDS}
+ 
+-    ( exec 2>&1; unbuffer make "${@}"; ) \
++    # unbuffer is a tclsh script: under LC_ALL=C it decodes non-ASCII argv
++    # as latin-1 and hands make a mojibake directory (breaks SDK paths
++    # like .../文档/...). Run tclsh under UTF-8, keep make's LC_ALL as-is.
++    ( exec 2>&1; LC_ALL=C.utf8 unbuffer env "LC_ALL=${LC_ALL:-C}" make "${@}"; ) \
+     > >( while read line; do
+              printf "%(%Y-%m-%dT%H:%M:%S)T %s\n" -1 "${line}"
+          done \
+diff --git a/debian/overlay/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml b/debian/overlay/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+index 8b112c8689..bbdc916a5d 100644
+--- a/debian/overlay/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
++++ b/debian/overlay/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+@@ -5,4 +5,106 @@
+     <!-- Enable single-click opening of items by default -->
+     <property name="single-click" type="bool" value="true"/>
+   </property>
++  <property name="backdrop" type="empty">
++    <property name="screen0" type="empty">
++      <property name="monitorVirtual-1" type="empty">
++        <property name="workspace0" type="empty">
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="image-opacity" type="int" value="100"/>
++        </property>
++      </property>
++      <property name="monitorHDMI-A-1" type="empty">
++        <property name="workspace0" type="empty">
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="image-opacity" type="int" value="100"/>
++        </property>
++      </property>
++      <property name="monitorHDMI-1" type="empty">
++        <property name="workspace0" type="empty">
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="image-opacity" type="int" value="100"/>
++          <property name="color-style" type="int" value="0"/>
++        </property>
++        <property name="workspace1" type="empty">
++          <property name="color-style" type="int" value="0"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++        </property>
++        <property name="workspace2" type="empty">
++          <property name="color-style" type="int" value="0"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++        </property>
++        <property name="workspace3" type="empty">
++          <property name="color-style" type="int" value="0"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++        </property>
++      </property>
++      <property name="monitoreDP-1" type="empty">
++        <property name="workspace0" type="empty">
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="image-opacity" type="int" value="100"/>
++        </property>
++      </property>
++      <property name="monitor0" type="empty">
++        <property name="workspace0" type="empty">
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="image-opacity" type="int" value="100"/>
++          <property name="color-style" type="int" value="1"/>
++          <property name="rgba1" type="array">
++            <value type="double" value="0.042999999999999997"/>
++            <value type="double" value="0.106"/>
++            <value type="double" value="0.20399999999999999"/>
++            <value type="double" value="1"/>
++          </property>
++        </property>
++        <property name="workspace1" type="empty">
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="image-opacity" type="int" value="100"/>
++          <property name="color-style" type="int" value="1"/>
++          <property name="rgba1" type="array">
++            <value type="double" value="0.042999999999999997"/>
++            <value type="double" value="0.106"/>
++            <value type="double" value="0.20399999999999999"/>
++            <value type="double" value="1"/>
++          </property>
++        </property>
++        <property name="workspace2" type="empty">
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="image-opacity" type="int" value="100"/>
++          <property name="color-style" type="int" value="1"/>
++          <property name="rgba1" type="array">
++            <value type="double" value="0.042999999999999997"/>
++            <value type="double" value="0.106"/>
++            <value type="double" value="0.20399999999999999"/>
++            <value type="double" value="1"/>
++          </property>
++        </property>
++        <property name="workspace3" type="empty">
++          <property name="last-image" type="string" value="/usr/share/backgrounds/aurora.jpg"/>
++          <property name="image-style" type="int" value="1"/>
++          <property name="image-opacity" type="int" value="100"/>
++          <property name="color-style" type="int" value="1"/>
++          <property name="rgba1" type="array">
++            <value type="double" value="0.042999999999999997"/>
++            <value type="double" value="0.106"/>
++            <value type="double" value="0.20399999999999999"/>
++            <value type="double" value="1"/>
++          </property>
++        </property>
++      </property>
++    </property>
++  </property>
++  <property name="last" type="empty">
++    <property name="window-width" type="int" value="611"/>
++    <property name="window-height" type="int" value="572"/>
++  </property>
+ </channel>
+diff --git a/debian/overlay/usr/bin/usbdevice b/debian/overlay/usr/bin/usbdevice
+index 4f791fe44c..3ccc0f38a7 100755
+--- a/debian/overlay/usr/bin/usbdevice
++++ b/debian/overlay/usr/bin/usbdevice
+@@ -516,7 +516,7 @@ usb_prepare()
+ 		usb_run_stage usb init
+ 	fi
+ 
+-	USB_STATE=$(cat /sys/class/android_usb/android0/state)
++	USB_STATE=$(cat /sys/class/android_usb/android0/state 2>/dev/null || true)
+ 	USB_UDC=$(ls /sys/class/udc/ | head -n 1)
+ 
+ 	# Parse started USB functions
+diff --git a/debian/scripts/rkstage0/03-sys-storage/00-run.sh b/debian/scripts/rkstage0/03-sys-storage/00-run.sh
+index 14462b1e10..fed75b6e76 100755
+--- a/debian/scripts/rkstage0/03-sys-storage/00-run.sh
++++ b/debian/scripts/rkstage0/03-sys-storage/00-run.sh
+@@ -18,10 +18,13 @@ install -v -m 0644 -D $TOP_DIR/external/rkscript/61-usbdevice.rules $ROOTFS_DIR/
+ install -v -m 0755 -D $TOP_DIR/external/rkscript/usbdevice $ROOTFS_DIR/usr/bin/
+ 
+ if [ "${ARCH}" == "armhf" ]; then
+-	install -v -m 0755 $TOP_DIR/debian/overlay-debug/usr/local/share/adb/adbd-32 "${ROOTFS_DIR}/usr/bin/adbd"
++	ADBD_SRC="$TOP_DIR/debian/overlay-debug/usr/local/share/adb/adbd-32"
++	[ -f "$ADBD_SRC" ] || ADBD_SRC="$TOP_DIR/device/rockchip/common/tools/armhf/adbd"
+ else
+-	install -v -m 0755 $TOP_DIR/debian/overlay-debug/usr/local/share/adb/adbd-64 "${ROOTFS_DIR}/usr/bin/adbd"
++	ADBD_SRC="$TOP_DIR/debian/overlay-debug/usr/local/share/adb/adbd-64"
++	[ -f "$ADBD_SRC" ] || ADBD_SRC="$TOP_DIR/device/rockchip/common/tools/aarch64/adbd"
+ fi
++install -v -m 0755 "$ADBD_SRC" "${ROOTFS_DIR}/usr/bin/adbd"
+ 
+ # resize rootfs
+ install -v -m 0755 -D $TOP_DIR/external/rkscript/resize-helper $ROOTFS_DIR/usr/sbin/
+diff --git a/device/rockchip/.chips/rk3566_rk3568/rockchip_rk3568_kickpi_k1_debian_defconfig b/device/rockchip/.chips/rk3566_rk3568/rockchip_rk3568_kickpi_k1_debian_defconfig
+index c84322dc13..e6875e6a70 100644
+--- a/device/rockchip/.chips/rk3566_rk3568/rockchip_rk3568_kickpi_k1_debian_defconfig
++++ b/device/rockchip/.chips/rk3566_rk3568/rockchip_rk3568_kickpi_k1_debian_defconfig
+@@ -3,3 +3,7 @@ RK_KERNEL_DTS_NAME="rk3568-kickpi-k1-linux"
+ RK_PARAMETER="parameter-buildroot-fit.txt"
+ RK_ROOTFS_SYSTEM_DEBIAN=y
+ RK_USE_FIT_IMG=y
++RK_RECOVERY_BASE_CFG="rk3568"
++# RK_ROOTFS_HOSTNAME_DEFAULT is not set
++RK_ROOTFS_HOSTNAME_ORIGINAL=y
++# RK_ROOTFS_HOSTNAME_CUSTOM is not set
+diff --git a/device/rockchip/common/scripts/build.sh b/device/rockchip/common/scripts/build.sh
+index 84cc1eaf34..b9dc92a23b 100755
+--- a/device/rockchip/common/scripts/build.sh
++++ b/device/rockchip/common/scripts/build.sh
+@@ -266,7 +266,7 @@ main()
+ 		env > "$INITIAL_ENV"
+ 	fi
+ 
+-	export LC_ALL=C
++	export LC_ALL=C.UTF-8
+ 
+ 	export SCRIPTS_DIR="$(dirname "$(realpath "$BASH_SOURCE")")"
+ 	export COMMON_DIR="$(realpath "$SCRIPTS_DIR/..")"
+diff --git a/external/recovery/default_recovery_ui.c b/external/recovery/default_recovery_ui.c
+index 9545ca4dd0..6dc5d2d51b 100644
+--- a/external/recovery/default_recovery_ui.c
++++ b/external/recovery/default_recovery_ui.c
+@@ -20,15 +20,19 @@
+ #include "common.h"
+ 
+ char* MENU_HEADERS[] = { "Linux system recovery utility",
++                         "Use Up/Down keys or Vol+/- to move, Enter/Power key to select",
++                         "If system fails to boot, select \"Enter LOADER Mode\" to reflash firmware",
++                         "or select \"Open Shell\" to enter the terminal",
++                         "",
+                          "",
+                          NULL
+                        };
+ 
+-char* MENU_ITEMS[] = { "reboot system now",
+-                       "apply update from sdcard",
+-                       "apply update from local userdata",
+-                       "apply update from udisk",
+-                       "wipe data/factory reset",
++char* MENU_ITEMS[] = { "Reboot System",
++                       "Power Off",
++                       "Open Shell",
++                       "Update System from External Storage",
++                       "Enter LOADER Mode",
+                        NULL
+                      };
+ 
+diff --git a/external/recovery/minui/graphics.c b/external/recovery/minui/graphics.c
+index b02fc740b9..0bdf2a4cfa 100644
+--- a/external/recovery/minui/graphics.c
++++ b/external/recovery/minui/graphics.c
+@@ -223,7 +223,8 @@ void gr_texticon(int x, int y, GRSurface* icon)
+ void gr_color(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
+ {
+     uint32_t r32 = r, g32 = g, b32 = b, a32 = a;
+-#if defined(RECOVERY_ABGR) || defined(RECOVERY_BGRA)
++#if defined(RECOVERY_ABGR) || defined(RECOVERY_BGRA) || defined(RECOVERY_BGRX)
++    /* 内存 [B,G,R,A/X] —— 与 DRM_FORMAT_XRGB8888 一致（见 graphics.h） */
+     gr_current = (a32 << 24) | (r32 << 16) | (g32 << 8) | b32;
+ #else
+     gr_current = (a32 << 24) | (b32 << 16) | (g32 << 8) | r32;
+@@ -344,6 +345,10 @@ unsigned int gr_get_height(GRSurface* surface)
+ 
+ static void gr_init_font(void)
+ {
++    if (gr_font)
++        return;    // gr_init() re-entry (Open Shell came back): the font
++                   // survives gr_exit(), re-allocating would leak it
++
+     gr_font = calloc(sizeof(*gr_font), 1);
+ 
+     int res = res_create_alpha_surface("font", &(gr_font->texture));
+@@ -457,6 +462,7 @@ int gr_init(void)
+         gr_exit();
+         return -1;
+     }
++    LOGI("GR: tty0 KD_GRAPHICS ok\n");
+ 
+     gr_backend = 0;//open_adf();
+     if (gr_backend) {
+@@ -472,6 +478,7 @@ int gr_init(void)
+         if (gr_draw == NULL)
+             return -1;
+     }
++    LOGI("GR: drm draw %dx%d ready\n", gr_draw->width, gr_draw->height);
+ #if 0
+     if (!gr_draw) {
+         gr_backend = open_fbdev();
+@@ -486,18 +493,29 @@ int gr_init(void)
+     overscan_offset_y = gr_draw->height * overscan_percent / 100;
+ 
+     gr_flip();
++    LOGI("GR: flipped\n");
+ 
+     gr_rotate(set_user_rotate);
++    LOGI("GR: init done\n");
+     return 0;
+ }
+ 
+ void gr_exit(void)
+ {
+-    gr_backend->exit(gr_backend);
++    // 必须同时清 gr_draw/gr_backend：gr_init() 重入（Open Shell 返回）时靠
++    // `if (!gr_draw)` 判断是否重建后端。不清理的话 gr_draw 悬空 + 下面
++    // gr_init 里 `gr_backend = 0` 置空 -> gr_flip() 空指针崩溃。
++    if (gr_backend) {
++        gr_backend->exit(gr_backend);
++        gr_backend = NULL;
++    }
+ 
+-    ioctl(gr_vt_fd, KDSETMODE, (void*) KD_TEXT);
+-    close(gr_vt_fd);
+-    gr_vt_fd = -1;
++    if (gr_vt_fd >= 0) {
++        ioctl(gr_vt_fd, KDSETMODE, (void*) KD_TEXT);
++        close(gr_vt_fd);
++        gr_vt_fd = -1;
++    }
++    gr_draw = NULL;
+ }
+ 
+ //int gr_fb_width(void)
+diff --git a/external/recovery/minui/graphics.h b/external/recovery/minui/graphics.h
+index 993e986eec..0aa9208b65 100644
+--- a/external/recovery/minui/graphics.h
++++ b/external/recovery/minui/graphics.h
+@@ -24,6 +24,20 @@ extern "C" {
+ #include <stdbool.h>
+ #include "minui.h"
+ 
++/* 当前帧缓冲像素格式。宏名 = 内存字节序（沿用 RK 约定）：
++ * RECOVERY_BGRX = DRM_FORMAT_XRGB8888，内存顺序 [B,G,R,X]。
++ *
++ * 为什么不是 RGBX/XBGR8888（RK 原值）：
++ *  Debian 6.1 内核 virtio 驱动主 plane 只接受 DRM_FORMAT_HOST_XRGB8888
++ *  （小端 = XRGB8888），fb_create 对其他格式直接返回 -ENOENT —— QEMU 里
++ *  drmModeAddFB2 ret=-2、UI 黑屏的根因；RK VOP2/logo/fbcon 同样用 XR24，
++ *  真机安全。
++ *
++ * 该宏必须放本头文件：gr_color 打包（graphics.c）、DRM 格式选择
++ * （graphics_drm.c）、PNG 图标转换（resources.c）三处依赖同一格式，
++ * 任一不同步即红蓝互换。 */
++#define RECOVERY_BGRX
++
+ typedef struct minui_backend {
+     // Initializes the backend and returns a gr_surface to draw into.
+     gr_surface (*init)(struct minui_backend*);
+diff --git a/external/recovery/minui/graphics_drm.c b/external/recovery/minui/graphics_drm.c
+index e72edbbe68..de44c9855c 100644
+--- a/external/recovery/minui/graphics_drm.c
++++ b/external/recovery/minui/graphics_drm.c
+@@ -145,13 +145,15 @@ static struct drm_surface *drm_create_surface(int width, int height)
+         printf("Can't allocate memory\n");
+         return NULL;
+     }
+-#define RECOVERY_RGBX
++/* 格式选择见 graphics.h：RECOVERY_BGRX = XRGB8888。
++ * 勿改回 XBGR8888：Debian 6.1 virtio 只收 HOST_XRGB8888，否则
++ * addfb2 返回 -ENOENT（ret=-2 → drm_init 失败 → 黑屏）。 */
+ #if defined(RECOVERY_ABGR)
+     format = DRM_FORMAT_RGBA8888;
+ #elif defined(RECOVERY_BGRA)
+     format = DRM_FORMAT_ARGB8888;
+-#elif defined(RECOVERY_RGBX)
+-    format = DRM_FORMAT_XBGR8888;
++#elif defined(RECOVERY_BGRX)
++    format = DRM_FORMAT_XRGB8888;
+ #else
+     format = DRM_FORMAT_RGB565;
+ #endif
+@@ -172,6 +174,12 @@ static struct drm_surface *drm_create_surface(int width, int height)
+ 
+     uint32_t handles[4], pitches[4], offsets[4];
+ 
++    /* 清零属防御性修复：多平面格式时内核会对每个非零 handle 查 GEM，
++     * [1..3] 栈垃圾会查不到 → -ENOENT。本格式单平面，非黑屏主因
++     * （主因是上面格式选择，见 graphics.h）。 */
++    memset(handles, 0, sizeof(handles));
++    memset(pitches, 0, sizeof(pitches));
++    memset(offsets, 0, sizeof(offsets));
+     handles[0] = surface->handle;
+     pitches[0] = create_dumb.pitch;
+     offsets[0] = 0;
+@@ -378,6 +386,7 @@ static GRSurface* drm_init(minui_backend* backend)
+         free(dev_name);
+         if (drm_fd < 0)
+             continue;
++        printf("DRM: open fd=%d\n", drm_fd);
+ 
+         /* We need dumb buffers. */
+         ret = drmGetCap(drm_fd, DRM_CAP_DUMB_BUFFER, &cap);
+@@ -437,6 +446,7 @@ static GRSurface* drm_init(minui_backend* backend)
+ 
+     drmModeFreeResources(res);
+ 
++    printf("DRM: mode %dx%d, creating dumb surfaces\n", width, height);
+     drm_surfaces[0] = drm_create_surface(width, height);
+     drm_surfaces[1] = drm_create_surface(width, height);
+     if (!drm_surfaces[0] || !drm_surfaces[1]) {
+@@ -450,6 +460,7 @@ static GRSurface* drm_init(minui_backend* backend)
+     current_buffer = 0;
+ 
+     drm_enable_crtc(drm_fd, main_monitor_crtc, drm_surfaces[1]);
++    printf("DRM: crtc enabled\n");
+ 
+     return &(drm_surfaces[0]->base);
+ }
+diff --git a/external/recovery/minui/resources.c b/external/recovery/minui/resources.c
+index 2cdece3b21..d0c9623e33 100644
+--- a/external/recovery/minui/resources.c
++++ b/external/recovery/minui/resources.c
+@@ -31,6 +31,7 @@
+ #include <png.h>
+ 
+ #include "minui.h"
++#include "graphics.h"   /* RECOVERY_BGRX：图标转换需与帧缓冲格式一致 */
+ 
+ extern char* locale;
+ 
+@@ -174,7 +175,7 @@ static void transform_rgb_to_draw(unsigned char* input_row,
+ 
+     switch (channels) {
+     case 1:
+-        // expand gray level to RGBX
++        // expand gray level to BGRX（灰度 R=G=B，字节序无关）
+         for (x = 0; x < width; ++x) {
+             *op++ = *ip;
+             *op++ = *ip;
+@@ -185,18 +186,26 @@ static void transform_rgb_to_draw(unsigned char* input_row,
+         break;
+ 
+     case 3:
+-        // expand RGBA to RGBX
++        // expand RGB to BGRX：内存 [B,G,R,X]，与 DRM_FORMAT_XRGB8888
++        // 一致（见 graphics.h 的 RECOVERY_BGRX 注释）
+         for (x = 0; x < width; ++x) {
+-            *op++ = *ip++;
+-            *op++ = *ip++;
+-            *op++ = *ip++;
++            *op++ = *(ip + 2);   // B
++            *op++ = *(ip + 1);   // G
++            *op++ = *ip;         // R
+             *op++ = 0xff;
++            ip += 3;
+         }
+         break;
+ 
+     case 4:
+-        // copy RGBA to RGBX
+-        memcpy(output_row, input_row, width * 4);
++        // copy RGBA to BGRX：PNG 是 [R,G,B,A]，换 R/B 落到内存 [B,G,R,A]
++        for (x = 0; x < width; ++x) {
++            *op++ = *(ip + 2);   // B
++            *op++ = *(ip + 1);   // G
++            *op++ = *ip;         // R
++            *op++ = *(ip + 3);   // A
++            ip += 4;
++        }
+         break;
+     }
+ }
+diff --git a/external/recovery/recovery.c b/external/recovery/recovery.c
+index 61b53a127c..2a0911636d 100644
+--- a/external/recovery/recovery.c
++++ b/external/recovery/recovery.c
+@@ -13,19 +13,26 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-
++//想了114514年也想不出开发板官方直接套用安卓的恢复逻辑是何意味
+ #include <ctype.h>
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <getopt.h>
+ #include <limits.h>
+ #include <linux/input.h>
++#include <linux/vt.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/reboot.h>
++#include <sys/syscall.h>
++#include <linux/reboot.h>
++#include <sys/ioctl.h>
++#include <sys/mount.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>
++#include <sys/wait.h>
++#include <termios.h>
+ #include <time.h>
+ #include <unistd.h>
+ #include <dirent.h>
+@@ -221,14 +228,21 @@ check_and_fclose(FILE *fp, const char *name)
+ static void
+ rockchip_partition_check()
+ {
+-    if (ensure_path_unmounted("/oem") != 0)
++    int ok = 1;
++
++    if (ensure_path_unmounted("/oem") != 0) {
+         LOGE("\n === umount oem fail === \n");
++        ok = 0;
++    }
+ 
+-    if (ensure_path_unmounted("/userdata") != 0)
++    if (ensure_path_unmounted("/userdata") != 0) {
+         LOGE("\n === umount userdata fail === \n");
++        ok = 0;
++    }
+ 
+-    ui_print("check userdata/oem partition success ...\n");
+-    LOGI("check userdata/oem partition success ...\n");
++    /* 原来无条件打 success（umount 失败也打），按实际结果输出 */
++    ui_print("userdata/oem partition check %s.\n", ok ? "OK" : "FAILED");
++    LOGI("userdata/oem partition check %s.\n", ok ? "OK" : "FAILED");
+ }
+ 
+ // command line args come from, in decreasing precedence:
+@@ -489,7 +503,8 @@ static char**
+ prepend_title(const char** headers)
+ {
+     char* title[] = { "Linux system recovery <"
+-                      EXPAND(RECOVERY_API_VERSION) "e>",
++                      EXPAND(RECOVERY_API_VERSION) ">",
++                      "Modified by inkysky",
+                       "",
+                       NULL
+                     };
+@@ -558,216 +573,212 @@ static int compare_string(const void* a, const void* b)
+     return strcmp(*(const char**)a, *(const char**)b);
+ }
+ 
+-static int
+-sdcard_directory(const char* path)
+-{
+-    ensure_path_mounted(SDCARD_ROOT);
+-
+-    const char* MENU_HEADERS[] = { "Choose a package to install:",
+-                                   path,
+-                                   "",
+-                                   NULL
+-                                 };
+-    DIR* d;
+-    struct dirent* de;
+-    d = opendir(path);
+-    if (d == NULL) {
+-        LOGE("error opening %s: %s\n", path, strerror(errno));
+-        ensure_path_unmounted(SDCARD_ROOT);
+-        return 0;
+-    }
+-
+-    char** headers = prepend_title(MENU_HEADERS);
+ 
+-    int d_size = 0;
+-    int d_alloc = 10;
+-    char** dirs = malloc(d_alloc * sizeof(char*));
+-    int z_size = 1;
+-    int z_alloc = 10;
+-    char** zips = malloc(z_alloc * sizeof(char*));
+-    zips[0] = strdup("../");
+ 
+-    while ((de = readdir(d)) != NULL) {
+-        int name_len = strlen(de->d_name);
+ 
+-        if (de->d_type == DT_DIR) {
+-            // skip "." and ".." entries
+-            if (name_len == 1 && de->d_name[0] == '.') continue;
+-            if (name_len == 2 && de->d_name[0] == '.' &&
+-                de->d_name[1] == '.') continue;
++// 诊断助手：把 shell 子进程的 /proc 状态打到串口（每 5s 一次）。
++//   state=T  -> 被信号停住（典型：SIGTTIN，控制终端/前台组没配好）
++//   state=S + wchan=n_tty_read -> 正常睡着等按键（若此时键没到 = 输入路由问题）
++//   state=S + wchan=futex     -> 可能卡死（如 fork 后 malloc 锁）
++static void log_shell_child(pid_t pid)
++{
++    char path[64], statbuf[512], wchan[64] = "?";
++    char state = '?';
++    FILE* fp;
++
++    snprintf(path, sizeof(path), "/proc/%d/stat", (int)pid);
++    fp = fopen(path, "r");
++    if (!fp) {
++        LOGI("Open Shell: child %d gone\n", (int)pid);
++        return;
++    }
++    if (fgets(statbuf, sizeof(statbuf), fp)) {
++        char* rp = strrchr(statbuf, ')');
++        if (rp && rp[1] == ' ' && rp[2])
++            state = rp[2];
++    }
++    fclose(fp);
+ 
+-            if (d_size >= d_alloc) {
+-                d_alloc *= 2;
+-                dirs = realloc(dirs, d_alloc * sizeof(char*));
+-            }
+-            dirs[d_size] = malloc(name_len + 2);
+-            strcpy(dirs[d_size], de->d_name);
+-            dirs[d_size][name_len] = '/';
+-            dirs[d_size][name_len + 1] = '\0';
+-            ++d_size;
+-        } else if (de->d_type == DT_REG &&
+-                   name_len >= 4 &&
+-                   strncasecmp(de->d_name + (name_len - 4), ".zip", 4) == 0) {
+-            if (z_size >= z_alloc) {
+-                z_alloc *= 2;
+-                zips = realloc(zips, z_alloc * sizeof(char*));
+-            }
+-            zips[z_size++] = strdup(de->d_name);
+-        }
++    snprintf(path, sizeof(path), "/proc/%d/wchan", (int)pid);
++    fp = fopen(path, "r");
++    if (fp) {
++        if (fgets(wchan, sizeof(wchan), fp))
++            wchan[strcspn(wchan, "\n")] = '\0';
++        fclose(fp);
+     }
+-    closedir(d);
++    LOGI("Open Shell: child state=%c wchan=%s\n", state, wchan);
++}
+ 
+-    qsort(dirs, d_size, sizeof(char*), compare_string);
+-    qsort(zips, z_size, sizeof(char*), compare_string);
++// Open Shell (fbcon route): freeze the recovery UI, drop the DRM/KD_GRAPHICS
++// mode so the framebuffer console takes the screen back, then run an
++// interactive shell on the foreground VT and block until the user exits it.
++// Returns 0 when minui was re-initialized and the menu may continue, -1 if
++// graphics could not be restored (caller must leave the menu loop - without
++// gr_draw nothing can be drawn anymore, the normal finish/reboot path takes
++// over).
++static int run_shell_session(void)
++{
++    struct vt_stat vs;
++    int active_vt = 1;   // fallback: first VT
++    int ctl = open("/dev/tty0", O_RDWR);
++    if (ctl >= 0) {
++        if (ioctl(ctl, VT_GETSTATE, &vs) == 0)
++            active_vt = vs.v_active;
++        close(ctl);
++    }
+ 
+-    // append dirs to the zips list
+-    if (d_size + z_size + 1 > z_alloc) {
+-        z_alloc = d_size + z_size + 1;
+-        zips = realloc(zips, z_alloc * sizeof(char*));
++    LOGI("Open Shell: releasing recovery UI, \"exit\" the shell to come back\n");
++    LOGI("Open Shell: active VT = tty%d\n", active_vt);
++
++    ui_pause();   // drop buffered keys, make the UI threads go quiet
++    gr_exit();    // close DRM backend + KDSETMODE KD_TEXT -> fbcon takes over
++
++    pid_t pid = fork();
++    if (pid == 0) {
++        char vtdev[32];
++
++        setsid();                       // new session = prerequisite for TIOCSCTTY
++        snprintf(vtdev, sizeof(vtdev), "/dev/tty%d", active_vt);
++        int fd = open(vtdev, O_RDWR);
++        if (fd < 0)
++            _exit(127);
++        // 控制终端 + 前台进程组；ioctl 结果先记到串口
++        // （此刻还没 dup2，stdout 仍是 recovery 的串口）
++        int rc0 = ioctl(fd, TIOCSCTTY, 0);
++        int rc1 = -1;
++        if (rc0 != 0)
++            rc1 = ioctl(fd, TIOCSCTTY, 1);   // tty 已有会话 -> 偷（root 有 CAP_SYS_ADMIN）
++        int rfg = tcsetpgrp(fd, getpid());   // 自己做前台进程组（防 SIGTTIN）
++        LOGI("Open Shell: child %s TIOCSCTTY(0)=%d steal=%d tcsetpgrp=%d tcgetpgrp=%d pid=%d\n",
++             vtdev, rc0, rc1, rfg, (int)tcgetpgrp(fd), (int)getpid());
++        dup2(fd, 0);
++        dup2(fd, 1);
++        dup2(fd, 2);
++        if (fd > 2)
++            close(fd);
++        tcflush(0, TCIFLUSH);           // keys typed blind during KD_GRAPHICS
++
++        // 退出提示就近放在 shell 里（菜单头部不占行）：fd1 已指向 tty，
++        // 用 write 而非 printf，绕开继承自父进程的 stdio 缓冲
++        static const char hint[] =
++            "Type \"exit\" to return to recovery menu.\n";
++        write(1, hint, sizeof(hint) - 1);
++
++        setenv("TERM", "linux", 1);     // fbcon terminfo, ships in the rootfs
++        setenv("PATH", "/usr/sbin:/usr/bin:/sbin:/bin", 0);
++        setenv("PS1", "\\u@rk3568-recovery:\\w# ", 0);
++
++        execl("/bin/bash", "bash", "-i", (char*)NULL);   // merged-usr: = /usr/bin/bash
++        execl("/bin/sh", "sh", "-i", (char*)NULL);       // fallback
++        _exit(127);                     // no shell at all: quit immediately
+     }
+-    memcpy(zips + z_size, dirs, d_size * sizeof(char*));
+-    free(dirs);
+-    z_size += d_size;
+-    zips[z_size] = NULL;
+-
+-    int result;
+-    int chosen_item = 0;
+-    do {
+-        chosen_item = get_menu_selection(headers, zips, 1, chosen_item);
+-
+-        char* item = zips[chosen_item];
+-        int item_len = strlen(item);
+-        if (chosen_item == 0) {          // item 0 is always "../"
+-            // go up but continue browsing (if the caller is sdcard_directory)
+-            result = -1;
+-            break;
+-        } else if (item[item_len - 1] == '/') {
+-            // recurse down into a subdirectory
+-            char new_path[PATH_MAX];
+-            strlcpy(new_path, path, PATH_MAX);
+-            strlcat(new_path, "/", PATH_MAX);
+-            strlcat(new_path, item, PATH_MAX);
+-            new_path[strlen(new_path) - 1] = '\0'; // truncate the trailing '/'
+-            result = sdcard_directory(new_path);
+-            if (result >= 0) break;
+-        } else {
+-            // selected a zip file:  attempt to install it, and return
+-            // the status to the caller.
+-            char new_path[PATH_MAX];
+-            strlcpy(new_path, path, PATH_MAX);
+-            strlcat(new_path, "/", PATH_MAX);
+-            strlcat(new_path, item, PATH_MAX);
+-
+-            ui_print("\n-- Install %s ...\n", path);
+-            set_sdcard_update_bootloader_message();
+-            char* copy = copy_sideloaded_package(new_path);
+-            ensure_path_unmounted(SDCARD_ROOT);
+-            if (copy) {
+-                //result = install_package(copy);
+-                free(copy);
+-            } else {
+-                result = INSTALL_ERROR;
++
++    if (pid > 0) {
++        int status;
++        int tick = 0;
++        for (;;) {
++            pid_t w = waitpid(pid, &status, WNOHANG);
++            if (w == pid)
++                break;
++            if (w < 0) {
++                if (errno == EINTR)
++                    continue;
++                LOGE("Open Shell: waitpid failed: %s\n", strerror(errno));
++                break;
+             }
+-            break;
++            if (tick % 5 == 0)          // 每 ~5s 记一次子进程状态
++                log_shell_child(pid);
++            tick++;
++            usleep(1000000);
+         }
+-    } while (true);
++        LOGI("Open Shell: child reaped, exited=%d sig=%d\n",
++             WIFEXITED(status) ? WEXITSTATUS(status) : -1,
++             WIFSIGNALED(status) ? WTERMSIG(status) : -1);
++    } else if (pid < 0) {
++        LOGE("Open Shell: fork failed: %s\n", strerror(errno));
++    }
+ 
+-    int i;
+-    for (i = 0; i < z_size; ++i) free(zips[i]);
+-    free(zips);
+-    free(headers);
++    LOGI("Open Shell: child gone, restoring graphics\n");
++    int grc = gr_init();
++    LOGI("Open Shell: gr_init returned %d\n", grc);   // 立刻落串口：卡死在 gr_init 还是 ui_resume 一目了然
++    if (grc != 0) {
++        LOGE("Open Shell: gr_init failed, UI is gone\n");
++        ui_resume();
++        return -1;
++    }
+ 
+-    ensure_path_unmounted(SDCARD_ROOT);
+-    return result;
++    ui_resume();  // clears anything typed in the shell: no ghost menu keys
++    LOGI("Open Shell: back to the recovery menu\n");
++    return 0;
+ }
+ 
+-static void
+-wipe_data(int confirm)
++/* 找更新镜像：两根 × 两文件名，先 SD 后 U盘，sdupdate.img 优先。
++ * 返回 1=SD / 2=U盘 / 0=没有，out 带出完整路径 */
++static int
++find_update_image(char *out, size_t len)
+ {
+-    if (confirm) {
+-        static char** title_headers = NULL;
+-
+-        if (title_headers == NULL) {
+-            char* headers[] = { "Confirm wipe of all user data?",
+-                                "  THIS CAN NOT BE UNDONE.",
+-                                "",
+-                                NULL
+-                              };
+-            title_headers = prepend_title((const char**)headers);
+-        }
+-
+-        char* items[] = { " No",
+-                          " No",
+-                          " No",
+-                          " No",
+-                          " No",
+-                          " No",
+-                          " No",
+-                          " Yes -- delete all user data",   // [7]
+-                          " No",
+-                          " No",
+-                          " No",
+-                          NULL
+-                        };
+-
+-        int chosen_item = get_menu_selection(title_headers, items, 1, 0);
+-        if (chosen_item != 7) {
+-            return;
++    static const char *roots[] = { EX_SDCARD_ROOT, EX_UDISK_ROOT };
++    static const char *names[] = { "sdupdate.img", "update.img" };
++    int r, n;
++
++    for (r = 0; r < 2; r++)
++        for (n = 0; n < 2; n++) {
++            snprintf(out, len, "%s/%s", roots[r], names[n]);
++            if (access(out, F_OK) == 0)
++                return r + 1;
+         }
+-    }
+-
+-    ui_print("\n-- Wiping data...\n");
+-    device_wipe_data();
+-    erase_volume("/userdata");
+-    ui_print("Data wipe complete.\n");
++    return 0;
+ }
+ 
+-static int ui_update(const char * fw_package)
++/* udev+usbmount 没挂上时的兜底：自己 mount。
++ * SD 用主流程 setFlashPoint 算好的 sd_point_name(_2)；U盘扫 /dev/sd*。
++ * 设备内置 eMMC 是 mmcblk*，不会被扫到（只读挂载+只找文件，安全）。 */
++static void
++mount_fallback(void)
+ {
+-    const char* binary = "/usr/bin/rkupdate";
+-    int i, ret = 0;
+-    int status = INSTALL_SUCCESS;
+-
+-    for (i = 0; i < 5; i++) {
+-        ret = ensure_path_mounted(fw_package);
+-        if (ret == 0)
++    static const unsigned long mflags = MS_NOATIME | MS_NODEV | MS_NODIRATIME;
++    static const char *sd_env[] = { SD_POINT_NAME, SD_POINT_NAME_2 };
++    DIR *d;
++    struct dirent *e;
++    int i, done = 0;
++
++    for (i = 0; i < 2; i++) {
++        const char *p = getenv(sd_env[i]);
++        if (!p || !p[0])
++            continue;
++        if (mount(p, EX_SDCARD_ROOT, "vfat", mflags, "") == 0) {
++            LOGI("Install: mount fallback SD %s -> %s ok\n",
++                 p, EX_SDCARD_ROOT);
+             break;
+-        sleep(1);
+-        LOGD("mounted %s failed.\n", fw_package);
+-    }
+-
+-    if (ret == 0 && access(fw_package, F_OK) == 0) {
+-        LOGD(">>>rkflash will update from %s\n", fw_package);
+-#ifdef USE_RKUPDATE
+-        status = do_rk_update(binary, fw_package);
+-#endif
+-
+-#ifdef USE_UPDATEENGINE
+-        const char* updateEnginebin = "/usr/bin/updateEngine";
+-        status = do_rk_updateEngine(updateEnginebin, fw_package);
+-#endif
+-        if (status == INSTALL_SUCCESS) {
+-            strcpy(systemFlag, fw_package);
+-            /* update success, delete update.img */
+-            if (access(fw_package, F_OK) == 0)
+-                remove(fw_package);
+         }
+-    } else {
+-        status = INSTALL_ERROR;
++        LOGI("Install: mount fallback SD %s: %s\n", p, strerror(errno));
++        if (errno == EBUSY)
++            break;   /* 已挂载（usbmount 抢先），文件查找自会命中 */
+     }
+ 
+-    if (status != INSTALL_SUCCESS) {
+-        ui_print("Installation aborted.\n");
+-        while (1) {
+-            /* code */
+-        }
++    d = opendir("/dev");
++    while (!done && d && (e = readdir(d)) != NULL) {
++        char dev[64];
+ 
+-        return -1;
++        if (strncmp(e->d_name, "sd", 2) != 0 || strlen(e->d_name) < 3)
++            continue;
++        snprintf(dev, sizeof(dev), "/dev/%s", e->d_name);
++        if (mount(dev, EX_UDISK_ROOT, "vfat", mflags, "") == 0) {
++            LOGI("Install: mount fallback USB %s -> %s ok\n",
++                 dev, EX_UDISK_ROOT);
++            done = 1;
++        } else if (errno == EBUSY) {
++            LOGI("Install: %s already mounted, skip\n", dev);
++            done = 1;
++        } else if (mount(dev, EX_UDISK_ROOT, "ext4", mflags, "") == 0) {
++            LOGI("Install: mount fallback USB %s ext4 ok\n", dev);
++            done = 1;
++        } else {
++            LOGI("Install: mount fallback %s: %s\n", dev, strerror(errno));
++        }
+     }
+-    ui_print("update.img Installation done.\n");
+-    ui_show_text(0);
+-
+-    return 0;
++    if (d)
++        closedir(d);
+ }
+ 
+ static void
+@@ -790,56 +801,142 @@ prompt_and_wait()
+         case ITEM_REBOOT:
+             return;
+ 
+-        case ITEM_WIPE_DATA:
+-            wipe_data(ui_text_visible());
+-            if (!ui_text_visible()) return;
++        case ITEM_POWEROFF:
++            sync();
++            reboot(RB_POWER_OFF);
++            return;
++
++        case ITEM_SHELL:
++            if (run_shell_session() != 0)
++                return;   // graphics could not come back: leave via
++                          // finish_recovery + reboot path instead of a
++                          // blind menu loop
+             break;
+ 
+-        case ITEM_APPLY_SDCARD: {
+-            int status = sdcard_directory(SDCARD_ROOT);
+-            if (status >= 0) {
+-                if (status != INSTALL_SUCCESS) {
+-                    ui_set_background(BACKGROUND_ICON_ERROR);
+-                    ui_print("Installation aborted.\n");
+-                } else if (!ui_text_visible()) {
+-                    return;  // reboot if logs aren't visible
+-                } else {
+-                    ui_print("\nInstall from sdcard complete.\n");
+-                }
++        case ITEM_INSTALL: {
++            char image[128];
++            char desc[168];
++            struct stat st;
++            int src = 0;   /* 1 = SD 卡, 2 = U 盘 */
++            int attempt;
++
++            /* 理想挂载由 udev+usbmount 完成（S10udev 早于 S40recovery，
++             * 热插拔事件也会补挂）；冷启动时序有先后，给 3 秒窗口轮询。
++             * 实测 eudev 的 usbmount 规则不生效（盘枚举了也不挂），轮询
++             * 落空就自己 mount 兜底 —— 真机同一套 udev 脚本，不能指望它 */
++            for (attempt = 0; attempt < 3 && src == 0; attempt++) {
++                src = find_update_image(image, sizeof(image));
++                if (src == 0 && attempt < 2)
++                    sleep(1);
+             }
+-        }
+-        break;
+-
+-        case ITEM_APPLY_USERDATA: {
+-            //update firmware from local userdata;
+-            const char* fw_package = "/userdata/update.img";
+-            // LOGD("%s:%d:-------->>>>> USERDATA update\n",__func__, __LINE__);
+-            int status = ui_update(fw_package);
+-            if (status < 0) {
+-                ui_set_background(BACKGROUND_ICON_ERROR);
+-            } else if (!ui_text_visible()) {
+-                return;  // reboot if logs aren't visible
+-            } else {
+-                ui_print("\nInstall from sdcard complete.\n");
++            if (src == 0) {
++                LOGI("Install: not mounted, trying direct mount\n");
++                mount_fallback();
++                src = find_update_image(image, sizeof(image));
+             }
+-        }
+-        break;
+-
+-        case ITEM_APPLY_UDISK: {
+-            //update firmware from udisk;
+-            const char* fw_package = "/udisk/update.img";
+-            // LOGD("%s:%d:-------->>>> UDISK update\n",__func__, __LINE__);
+-            int status = ui_update(fw_package);
+-            if (status < 0) {
++
++            if (src == 0) {
++                LOGI("Install: no update image on SD/U disk\n");
++                ui_print("\nNo update image found.\n"
++                         "Ensure sdupdate.img or update.img exists in the directory\n"
++                         "and verify update file integrity.\n"
++                         "Returning to menu in 2s...\n");
++                sleep(2);
++                break;
++            }
++
++            if (stat(image, &st) == 0)
++                snprintf(desc, sizeof(desc), "%s  (%.1f MB)", image,
++                         st.st_size / (1024.0 * 1024.0));
++            else
++                strlcpy(desc, image, sizeof(desc));
++            LOGI("Install: found %s\n", desc);
++
++            /* 二次确认：复用菜单机制，默认选中 No —— 只有一个 No，
++             * 不主动选 Yes 一律 = 退回菜单 */
++            char* c_headers[] = {
++                "Install update image?",
++                desc,
++                "",
++                "WARNING: This may ERASE ALL DATA AND CANNOT BE UNDONE",
++                "",
++                NULL
++            };
++            char* c_items[] = { "Yes, install now", "No, back to menu", NULL };
++            if (get_menu_selection(c_headers, c_items, 1, 1) != 0) {
++                LOGI("Install: cancelled, back to menu\n");
++                break;
++            }
++
++            LOGI("Install: confirmed, flashing %s\n", image);
++            ui_show_text(1);
++            ui_set_background(BACKGROUND_ICON_INSTALLING);
++            ui_print("\nFlashing image... \n""Please wait patiently. Do not power off or reboot.\n");
++
++            /* 不论镜像来自 SD 卡还是 U 盘，都允许 rkupdate 更新
++             * recovery/misc。bSDBootUpdate 是 rkupdate 的历史参数名，
++             * 在当前构建里实际控制是否跳过 recovery/misc。 */
++#ifdef USE_RKUPDATE
++            bSDBootUpdate = true;
++#endif
++
++            ui_pause_input();   /* 挡按键/热键（防刷写中重启），进度条继续画 */
++            int status = do_rk_update("/usr/bin/rkupdate", image);
++            ui_resume();
++
++            if (status != INSTALL_SUCCESS) {
++                bSDBootUpdate = false;
++                LOGI("Install: failed (status=%d), back to menu\n", status);
++                /* 弱版：ERROR 图标常驻（菜单半透明层后面）；下次进入 Install
++                 * 确认刷写时由上方 INSTALLING 自然覆盖复位，无需手动清 */
+                 ui_set_background(BACKGROUND_ICON_ERROR);
+-            } else if (!ui_text_visible()) {
+-                ui_print("\nInstall from sdcard complete.\n");
+-                return;  // reboot if logs aren't visible
+-            } else {
+-                ui_print("\nInstall from sdcard complete.\n");
++                ui_print("\nUpdate failed! Returning to menu in 3s...\n");
++                sleep(3);
++                break;
+             }
++
++            LOGI("Install: success\n");
++            /* 成功收尾 B'：切 NONE 背景（与失败的 ERROR 对比）→ 提示成功 →
++             * 拔盘立即重启，5s 没拔自动重启兜底（不再死等拔盘；数据盘留着
++             * 重启是否落 eMMC 属实机验证项，见 docs/10 附二）。
++             * 菜单从 argc==1 分支 return 后到不了 main 尾块，故内联
++             * （上游 auto USB 尾块查的是 EX_SDCARD_ROOT，疑为笔误，不动它）。 */
++            const char *mroot = (src == 1) ? EX_SDCARD_ROOT : EX_UDISK_ROOT;
++            const char *srcname = (src == 1) ? "SD card" : "USB disk";
++            char *src_dev = strdup(get_mounted_device_from_path(mroot));
++            if (src == 1)
++                ensure_ex_path_unmounted(EX_SDCARD_ROOT);
++            else
++                ensure_path_unmounted(EX_UDISK_ROOT);
++
++            fflush(stdout);
++            freopen("/dev/console", "w", stdout);
++            LOGI("\nUpdate succeeded! Remove %s to reboot, auto-reboot in 5s.\n",
++                 srcname);
++            ui_set_background(BACKGROUND_ICON_NONE);
++            ui_print("Update succeeded!\n"
++                     "Remove %s to reboot now,\n"
++                     "rebooting automatically in 5s...\n",
++                     srcname);
++            write_to_file(TRIGGER_PATH, "none");
++            write_to_file(BRIGHTNESS_PATH, "1");
++            for (attempt = 0;
++                 attempt < 5 && src_dev && access(src_dev, F_OK) == 0;
++                 attempt++)
++                sleep(1);
++            free(src_dev);
++
++            finish_recovery(NULL);
++            sync();
++            reboot(RB_AUTOBOOT);
++            return;   /* reboot 出错也不回菜单乱状态，走外层 finish+reboot */
+         }
+-        break;
++
++        case ITEM_LOADER:
++            sync();
++            syscall(SYS_reboot, LINUX_REBOOT_MAGIC1, LINUX_REBOOT_MAGIC2,
++                    LINUX_REBOOT_CMD_RESTART2, "loader");
++            return;
+         }
+     }
+ }
+@@ -1074,17 +1171,17 @@ main(int argc, char **argv)
+                 /* update success, delete update.img. */
+                 if (access(update_package, F_OK) == 0)
+                     remove(update_package);
+-                ui_print("update.img images success!\n");
++                ui_print("update.img flashed successfully!\n");
+             } else {
+-                ui_print("update.img images failed!\n");
++                ui_print("update.img flash failed!\n");
+             }
+         } else {
+             LOGE("mounted %s Failed.\n", update_package);
+-            ui_print("mounted %s Failed.\n", update_package);
++            ui_print("Failed to mount %s.\n", update_package);
+         }
+ 
+         if (status != INSTALL_SUCCESS) ui_print("Installation aborted.\n");
+-        ui_print("update.img Installation done.\n");
++        ui_print("update.img installation complete.\n");
+         //ui_show_text(0);
+     } else if (sdupdate_package != NULL) {
+         rockchip_partition_check();
+@@ -1142,7 +1239,7 @@ main(int argc, char **argv)
+ 
+         if (status == INSTALL_SUCCESS) {
+             LOGI("update.img Installation success.\n");
+-            ui_print("update.img Installation success.\n");
++            ui_print("update.img installation succeeded.\n");
+             //ui_show_text(0);
+         }
+ 
+@@ -1152,6 +1249,8 @@ main(int argc, char **argv)
+ #ifdef USE_RKUPDATE
+         const char* binary = "/usr/bin/rkupdate";
+         LOGI(">>>sdboot update will update from %s\n", usbupdate_package);
++        /* U 盘自动升级也允许写 recovery/misc。 */
++        bSDBootUpdate = true;
+         status = do_rk_update(binary, usbupdate_package);
+ #endif
+ 
+@@ -1200,7 +1299,7 @@ main(int argc, char **argv)
+ 
+         if (status == INSTALL_SUCCESS) {
+             LOGI("update.img Installation success.\n");
+-            ui_print("update.img Installation success.\n");
++            ui_print("update.img installation succeeded.\n");
+             //ui_show_text(0);
+         }
+     } else if (wipe_data) {
+@@ -1254,7 +1353,7 @@ main(int argc, char **argv)
+             fflush(stdout);
+             freopen("/dev/console", "w", stdout);
+             LOGI("\nPlease remove SD CARD!!!, wait for reboot.\n");
+-            ui_print("Please remove SD CARD!!!, wait for reboot.");
++            ui_print("Update succeeded! Remove the SD card to reboot.");
+             // 设置 trigger 为 none
+             write_to_file(TRIGGER_PATH, "none");
+ 
+@@ -1274,7 +1373,7 @@ main(int argc, char **argv)
+             fflush(stdout);
+             freopen("/dev/console", "w", stdout);
+             LOGI("\nPlease remove U DISK!!!, wait for reboot.\n");
+-            ui_print("Please remove U DISK!!!, wait for reboot.");
++            ui_print("Update succeeded! Remove the USB disk to reboot.");
+ 
+             while (access(udiskDev, F_OK) == 0) { sleep(1); }
+             free(udiskDev);
+diff --git a/external/recovery/recovery_ui.h b/external/recovery/recovery_ui.h
+index f3be215e03..000f51fde3 100644
+--- a/external/recovery/recovery_ui.h
++++ b/external/recovery/recovery_ui.h
+@@ -66,11 +66,19 @@ int device_wipe_data();
+ #define SELECT_ITEM         -4
+ 
+ #define ITEM_REBOOT          0
+-#define ITEM_APPLY_SDCARD    1
+-#define ITEM_APPLY_USERDATA  2
+-#define ITEM_APPLY_UDISK     3
+-#define ITEM_WIPE_DATA       4
+-#define ITEM_WIPE_CACHE      3
++#define ITEM_POWEROFF        1
++#define ITEM_SHELL           2
++#define ITEM_INSTALL         3
++#define ITEM_LOADER          4
++
++// Suspend/resume the recovery UI around the Open Shell item: pause marks
++// the UI as suspended (input_callback keeps draining evdev but discards
++// events, no hot keys, no drawing) and drops buffered keys; resume clears
++// anything left over so the menu never sees keys typed in the shell.
++// Defined in ui.c.
++void ui_pause(void);
++void ui_pause_input(void);   // 挡按键/热键但保留进度条绘制（刷机中）
++void ui_resume(void);
+ 
+ // Header text to display above the main menu.
+ extern char* MENU_HEADERS[];
+diff --git a/external/recovery/recovery_version.h b/external/recovery/recovery_version.h
+index 5d45a9b3c7..e76f66c86c 100644
+--- a/external/recovery/recovery_version.h
++++ b/external/recovery/recovery_version.h
+@@ -25,9 +25,10 @@
+  * minor:minor version number, increase when there is an increase in functionality or features
+  * revision:revised version number, increase when there are bug fixes or minor modifications
+ */
+-#define PLAIN_VERSION   "V1.0.1"
++#define PLAIN_VERSION "V1.4-RK3568"
++#define RECOVERY_API_VERSION Ver1.4-RK3568
+ #define _CONS(str1,str2)    str1 #str2
+ #define CONS(A,B)           _CONS(A,B)
+ #define RECOVERY_VERSION_STRING CONS(PLAIN_VERSION, GIT_COMMIT_INFO)
+ 
+-#endif  /* __RECOVERY_VERSION_H__ */
+\ No newline at end of file
++#endif  /* __RECOVERY_VERSION_H__ */
+diff --git a/external/recovery/res/images/icon_error.png b/external/recovery/res/images/icon_error.png
+index 90c8d878ad7576ae1a44cd34df4f2d5f80615d95..241a5a6d774dad9a9f34067bfff13cfefac243a4 100755
+GIT binary patch
+literal 13939
+zcmY*<1yCGKwDlmtEfCzDpusJ;ySuwfki|7vAb7Cg!GgQHySpszF2U{X_gDR|>P^*b
+zPtA1Qo}NA3_uPB#4`oFuR3ri<002;Bq{USsZ9e2&MSzC<+UJ%3*C0Ae>$m~{GS+`5
+z6!1F(4*-x9Y{bNrm93rJoLsG)oXKRw#K@dooGfkZEdaoCB~#5qJMkVzaO2(rT~l=F
+zvO2{+2%w-WLm0x)`Gb)Fn1o<p3ipRbAZdQW{+J=H(HA_AB%K+tokQ1TB@!8-8>OMo
+zb56QeRPX0~ad!5+_}q4oaqu$XHHjYh5tAl<|Bo%es~Y;1Z;3QkNxE;iJrEjOdJ~om
+zV}G>A>O(&OT*7#H`ny#Ly+Bnu0nmW+JTn#M;MV*17G)YOfGi%^q`*8thKf@KhM3id
+zJ^@2`K$TjpITG*-GHEYgQ3{|06*&DTBlrPWDo$L(1(yC06(a!AP(T`;6cw~^D`2b<
+zq{;~0)dS>|2~#k`c2z(H>NK!PK?k;f06;O?ap=OvKwz3E;}}530}Y6gV2#6&$;0G)
+znd#gtHgXPal7<4hMw7-<<Yw4EH6=|EcwAp@Zj*2K*jJ01;C{xiMBJswNJ*!}l0JZu
+zpFjZsg2(CZHy)w5gZ<sDeai#;i+}xp-s~=&C<Mu`Hs0EPLc;<Wijx;BMtge;FwTQe
+zRqma3#d^SsCSbksXu!UTn4^m{<^34t#q%Oel9j7G^p%(h2^sl}+BCQQ%TAQwJNuT?
+zW|aRO<mub0_a*S{w{Ti{SKjy6ZzhhQ3e}i{QCLw{$NK}yx53bW*O<@K+Z@&UjM$M^
+z+CQ3<DHI01npNY)$%m7+F^>Y+u1J$#5feR7fwC~AF2x4;`ceBX|8pqlC^YRE5FqS-
+z!}OB?IUc~U;$ZW-2Y|%R$5>$oC}2D#e+K~C4)OH={=$_XKmY*ooFMut5qOmDPi0+b
+z8QsKfUAWLDaN@!!R9#;&MB#P=iI8&fl11><yZDx1>#JZ0az6gv!l>(J<v~5z#MBQu
+zamIx+#>?u#YYRh!6&XUnG9l-S_-GolL@|MYn-&90VIs|u5SUMP6!A%gqJPLGAG%o7
+zHr_y*@|wxz6K}M>@KfCC5E)zKOJtiA>#v|16_`0_cj4y0qy&)zIj+-g9Owpt$$#vo
+z3F=4$0vrAmP0Jm+y8(WYF=m0&tZ0@$mreA4hD#X#&?cZ6#4+2`=G2VkG$YpL24NF+
+zWtm(cP(eopVx1xwhG6vA2gk)pY0GPi{iQyotix<U&_etk!rDVik@#1sj@ldZvCq?#
+zuR2a!vW(`OoP<1!+K?6v%P3Kr3T-%HR}qPvI*v^SS;kI!RhlVZEnjd3!zM$X<|NKx
+zczqY4Ca{bwCB88ZJx(d%dAN7C@e^Nv#I`)*A1c-SUzoC-7D9Wl1=(z(X*ne-<HcEX
+z2qh7G*}5_gIUr>gweVsr4)@>G<LNkJqxnpE^HaZVtZeSBS&rOV5W(L`BvPhQX6z2(
+zj}DH$|MNgW4MY7tC~ZoIZ-?)LUxe3)&yprz_+d6BZAksgA{$|vRVsR_lZH0^9lbAh
+z{0L?eUy^2$f6_sTx`wNU(7aa(vU;foda0qNU!kN%t@2JW;v7!td@->`YcW^FgsO*X
+ztn#FaQC^49Yw(j9YE4+EWKNiLp1N7%0Dd$%&H$UmmA2@Dizdtoqg|?ksb0<FsXXYz
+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
+Sz6Da(3&=<)idTpl2mcSWTWwze
+
+literal 10398
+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
+IM6N<$f);A2s{jB1
+
+diff --git a/external/recovery/res/images/icon_installing.png b/external/recovery/res/images/icon_installing.png
+index d428f57d10235461521dcfef63cd20cdc96e3f31..2ce0d66659f4248248f0a0a2fdb2d39a84f1bbe9 100755
+GIT binary patch
+literal 14640
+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
+
+literal 11493
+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
+LNkvXXu0mjf8I%5Y
+
+diff --git a/external/recovery/rkupdate.c b/external/recovery/rkupdate.c
+index ca2fadf5c0..e7199533b6 100644
+--- a/external/recovery/rkupdate.c
++++ b/external/recovery/rkupdate.c
+@@ -46,8 +46,12 @@ static int start_main (const char *binary, char *args[], int* pipefd)
+     close(pipefd[1]);
+ 
+     char buffer[1024];
++    char raw[sizeof(buffer)];
+     FILE* from_child = fdopen(pipefd[0], "r");
+     while (fgets(buffer, sizeof(buffer), from_child) != NULL) {
++        memcpy(raw, buffer, sizeof(raw));
++        raw[sizeof(raw) - 1] = '\0';
++
+         char* command = strtok(buffer, " \n");
+         if (command == NULL) {
+             continue;
+@@ -72,6 +76,15 @@ static int start_main (const char *binary, char *args[], int* pipefd)
+             } else {
+                 ui_print("\n");
+             }
++        } else if (strcmp(command, "ui_printnl") == 0) {
++            char* str = strchr(raw, ' ');
++            if (str) {
++                str++;
++                LOGI(" >>>>>> %s <<<<<<\n", str);
++                ui_print("%s", str);
++            } else {
++                ui_print("\n");
++            }
+         } else {
+             LOGE("unknown command [%s]\n", command);
+         }
+diff --git a/external/recovery/ui.c b/external/recovery/ui.c
+index fdc2f4f87d..e183bd68fd 100644
+--- a/external/recovery/ui.c
++++ b/external/recovery/ui.c
+@@ -89,6 +89,48 @@ static pthread_cond_t key_queue_cond = PTHREAD_COND_INITIALIZER;
+ static int key_queue[256], key_queue_len = 0;
+ static volatile char key_pressed[KEY_MAX + 1];
+ 
++// When non-zero the recovery UI is suspended (Open Shell: the console has
++// been handed over to fbcon).  While paused, input_callback still drains
++// evdev events but discards them, so keys typed in the shell neither queue
++// up as menu keys nor hit hot keys against a torn-down framebuffer, and
++// ui_input_paused: input_callback 把事件读出即丢（不入队、不触发热键）——
++// Open Shell 与刷机中都挡，防止幽灵键/中途重启。
++// ui_draw_paused:   progress_thread 跳过绘制——仅 Open Shell（framebuffer
++// 已被 shell 接管）；刷机中进度条必须继续画，所以两个标志分开。
++// 写入都在 key_queue_mutex 保护下。
++static volatile int ui_input_paused = 0;
++static volatile int ui_draw_paused = 0;
++
++void ui_pause(void)
++{
++    pthread_mutex_lock(&key_queue_mutex);
++    ui_input_paused = 1;
++    ui_draw_paused = 1;
++    key_queue_len = 0;
++    memset(key_pressed, 0, sizeof(key_pressed));
++    pthread_mutex_unlock(&key_queue_mutex);
++}
++
++// 只挡按键/热键，保留进度条绘制（"Install Update" 刷写期间用）。
++void ui_pause_input(void)
++{
++    pthread_mutex_lock(&key_queue_mutex);
++    ui_input_paused = 1;
++    key_queue_len = 0;
++    memset(key_pressed, 0, sizeof(key_pressed));
++    pthread_mutex_unlock(&key_queue_mutex);
++}
++
++void ui_resume(void)
++{
++    pthread_mutex_lock(&key_queue_mutex);
++    key_queue_len = 0;
++    memset(key_pressed, 0, sizeof(key_pressed));
++    ui_input_paused = 0;
++    ui_draw_paused = 0;
++    pthread_mutex_unlock(&key_queue_mutex);
++}
++
+ extern GRSurface* gr_draw;
+ 
+ // Clear the screen and draw the currently selected background icon (if any).
+@@ -218,6 +260,11 @@ static void *progress_thread(void *cookie)
+         usleep(1000000 / PROGRESSBAR_INDETERMINATE_FPS);
+         pthread_mutex_lock(&gUpdateMutex);
+ 
++        if (ui_draw_paused) {
++            pthread_mutex_unlock(&gUpdateMutex);
++            continue;
++        }
++
+         // update the progress bar animation, if active
+         // skip this if we have a text overlay (too expensive to update)
+         if (gProgressBarType == PROGRESSBAR_TYPE_INDETERMINATE && !show_text) {
+@@ -253,6 +300,12 @@ static int input_callback(int fd, short revents, void *data)
+     if (ret)
+         return -1;
+ 
++    // UI suspended (Open Shell / mid-flash): the event has been read out of
++    // the evdev buffer (so nothing piles up for later), but drop it on the
++    // floor - no queueing, no display toggle, no reboot hot key.
++    if (ui_input_paused)
++        return 0;
++
+     if (ev.type == EV_SYN) {
+         return 0;
+     } else if (ev.type == EV_REL) {
+diff --git a/external/recovery/update_engine/main.c b/external/recovery/update_engine/main.c
+index 358dcf586c..956fa59343 100644
+--- a/external/recovery/update_engine/main.c
++++ b/external/recovery/update_engine/main.c
+@@ -49,7 +49,12 @@ void handle_upgrade_callback(void *user_data, RK_Upgrade_Status_t status)
+ void handle_print_callback(char *szPrompt)
+ {
+     if (cmd_pipe != NULL) {
+-        fprintf(cmd_pipe, "ui_print %s\n", szPrompt);
++        /* "Done\n" completes the line opened by the matching writing/checking
++         * prompt; the parser must add the newline for this one. */
++        if (strcmp(szPrompt, "Done\n") == 0)
++            fprintf(cmd_pipe, "ui_printnl Done\n");
++        else
++            fprintf(cmd_pipe, "ui_print %s", szPrompt);
+     }
+ }
+ 
+diff --git a/external/rkscript/usbdevice b/external/rkscript/usbdevice
+index 28b3bf1c13..b17feb568a 100755
+--- a/external/rkscript/usbdevice
++++ b/external/rkscript/usbdevice
+@@ -530,7 +530,7 @@ usb_prepare()
+ 		usb_run_stage usb init
+ 	fi
+ 
+-	USB_STATE=$(cat /sys/class/android_usb/android0/state)
++	USB_STATE=$(cat /sys/class/android_usb/android0/state 2>/dev/null || true)
+ 	usb_msg "USB state: $USB_STATE"
+ 
+ 	USB_UDC=$(ls /sys/class/udc/ | head -n 1)
+diff --git a/external/rkupdate/RKAndroidDevice.cpp b/external/rkupdate/RKAndroidDevice.cpp
+index e62b7fe425..06627859da 100644
+--- a/external/rkupdate/RKAndroidDevice.cpp
++++ b/external/rkupdate/RKAndroidDevice.cpp
+@@ -8,6 +8,17 @@
+ bool CRKAndroidDevice::bGptFlag = 0;
+ extern int sdBootUpdate;
+ 
++static void NotifyUpgradeDone(UpgradeCallbackFunc callback, char *prompt)
++{
++    if (callback != NULL)
++    {
++        /* The matching writing/checking prompt is still open, so this
++         * completes the same UI line. */
++        strcpy(prompt, "Done\n");
++        callback(prompt);
++    }
++}
++
+ char name[PART_NAME];// ��������
+ char file[RELATIVE_PATH];// ���·��������ȡ�ļ�ʱ�õ�
+ unsigned int part_size;//����ռ��������
+@@ -1532,6 +1543,7 @@ int CRKAndroidDevice::DownloadImage()
+                     return -4;
+                 }
+             }
++            NotifyUpgradeDone(m_pCallback, szPrompt);
+         }
+         else
+         {
+@@ -1588,6 +1600,7 @@ int CRKAndroidDevice::DownloadImage()
+                     }
+                     return -5;
+                 }
++                NotifyUpgradeDone(m_pCallback, szPrompt);
+                 m_pLog->Record(_T("INFO:###### Download %s Done #######"), rkImageHead.item[i].name);
+             }
+         }
+@@ -1614,6 +1627,7 @@ int CRKAndroidDevice::DownloadImage()
+                 }
+                 return -5;
+             }
++            NotifyUpgradeDone(m_pCallback, szPrompt);
+             m_pLog->Record(_T("INFO:###### Download %s Done #######"), gstUpdateOrder[idx].partName);
+         }
+     }
+@@ -1677,6 +1691,7 @@ int CRKAndroidDevice::DownloadImage()
+                     return -6;
+                 }
+             }
++            NotifyUpgradeDone(m_pCallback, szPrompt);
+         }
+         else
+         {
+@@ -1719,6 +1734,7 @@ int CRKAndroidDevice::DownloadImage()
+                     }
+                     return -7;
+                 }
++                NotifyUpgradeDone(m_pCallback, szPrompt);
+             }
+         }
+     }
+@@ -1948,6 +1964,7 @@ int CRKAndroidDevice::UpgradePartition()
+                 }
+                 return -4;
+             }
++            NotifyUpgradeDone(m_pCallback, szPrompt);
+             m_pComm->RKU_ReopenLBAHandle();
+             if (m_pCallback)
+             {
+@@ -1964,6 +1981,7 @@ int CRKAndroidDevice::UpgradePartition()
+                 }
+                 return -6;
+             }
++            NotifyUpgradeDone(m_pCallback, szPrompt);
+         }
+         else
+         {
+@@ -1999,6 +2017,7 @@ int CRKAndroidDevice::UpgradePartition()
+                     }
+                     return -5;
+                 }
++                NotifyUpgradeDone(m_pCallback, szPrompt);
+                 m_pComm->RKU_ReopenLBAHandle();
+                 if (m_pCallback)
+                 {
+@@ -2015,6 +2034,7 @@ int CRKAndroidDevice::UpgradePartition()
+                     }
+                     return -7;
+                 }
++                NotifyUpgradeDone(m_pCallback, szPrompt);
+             }
+             else
+             {
+diff --git a/external/rkupdate/main.cpp b/external/rkupdate/main.cpp
+index adf17fff62..919e6ae888 100644
+--- a/external/rkupdate/main.cpp
++++ b/external/rkupdate/main.cpp
+@@ -1,6 +1,7 @@
+ #include <stdio.h>
+ #include <unistd.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include "Upgrade.h"
+ 
+ enum { INSTALL_SUCCESS, INSTALL_ERROR, INSTALL_CORRUPT };
+@@ -13,7 +14,12 @@ void handle_upgrade_callback(char *szPrompt)
+ {
+     if (cmd_pipe != NULL)
+     {
+-        fprintf(cmd_pipe, "ui_print %s\n", szPrompt);
++        /* "Done\n" completes the line opened by the matching writing/checking
++         * prompt; the parser must add the newline for this one. */
++        if (strcmp(szPrompt, "Done\n") == 0)
++            fprintf(cmd_pipe, "ui_printnl Done\n");
++        else
++            fprintf(cmd_pipe, "ui_print %s", szPrompt);
+     }
+ }
+ 
+diff --git a/kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi b/kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi
+index a99bebbcda..1069ec43f9 100755
+--- a/kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi
++++ b/kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-evb.dtsi
+@@ -1082,8 +1082,30 @@ dsi1_out_panel: endpoint {
+ */
+ &gpu {
+ 	mali-supply = <&vdd_gpu>;
++	interrupt-names = "gpu", "mmu", "job";
+ 	status = "okay";
+ };
++/* 10-11 板验实锤：原厂 8 档 OPP 全带 opp-supported-hw（闭源 mali_kbase 硅片分档字段，
++ * 它会调 dev_pm_opp_set_supported_hw 注册上下文），而 panfrost 从不注册 → of.c:433 判
++ * “平台无上下文 + 条目带字段 → 不知硬件支持与否 → 一律拒”（仅 dev_dbg 静默）→ 8 档全拒
++ * → “no supported OPPs” -ENOENT → devfreq -2 → panfrost_drv.c:574 判 Fatal 中止 probe。
++ * 板级删字段回归 mainline 语义（上游 rk3568 GPU 表本无此字段），驱动零改动。
++ * vdd_gpu=RK809 buck2 500-1350mV(mali-supply ✓) → devfreq 频率/电压均可正常调。 */
++&gpu_opp_table {
++	opp-200000000 { /delete-property/ opp-supported-hw; };
++	opp-300000000 { /delete-property/ opp-supported-hw; };
++	opp-400000000 { /delete-property/ opp-supported-hw; };
++	opp-600000000 { /delete-property/ opp-supported-hw; };
++	opp-700000000 { /delete-property/ opp-supported-hw; };
++	opp-800000000 { /delete-property/ opp-supported-hw; };
++	/* 10-11 二轮板验：删 supported-hw 后 j-600/m-800 与标准档频率撞车，
++	 * 本 SDK 的 OPP 核心（Rockchip 分支 _opp_is_duplicate）把 -EBUSY(-17)
++	 * 当硬错误抛出 → 整表中止 → devfreq -17 → probe 又死。
++	 * j/m 是工业级(RK3568J)/改频(RK3568M) SKU 变体档，标准片用不上 → 删节点。
++	 * （原厂靠 opp-supported-hw 版本掩码排除它们；panfrost 无上下文后需手动排。） */
++	/delete-node/ opp-j-600000000;
++	/delete-node/ opp-m-800000000;
++};
+ /*
+ &hdmi {
+ 	status = "okay";
+diff --git a/kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-k1-linux.dts b/kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-k1-linux.dts
+index 501f3f6399..5546deadcb 100755
+--- a/kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-k1-linux.dts
++++ b/kernel/arch/arm64/boot/dts/rockchip/rk3568-kickpi-k1-linux.dts
+@@ -1,4 +1,26 @@
+ /dts-v1/;
+ 
+ #include "rk3568-kickpi-k1.dtsi"
+-#include "rk3568-linux.dtsi"
+\ No newline at end of file
++#include "rk3568-linux.dtsi"
++
++#include <dt-bindings/display/rockchip_vop.h>
++
++/* K1 HDMI 实际走 vp0：rk3568.dtsi 的 route_hdmi 默认接 vp1_out_hdmi，
++ * 但 rk3568-kickpi-lcd-hdmi.dtsi（经 rk3568-kickpi-k1.dtsi 引入）
++ * 把 hdmi_in_vp0 置 okay、hdmi_in_vp1 置 disabled，且
++ * route_hdmi connect = <&vp0_out_hdmi>。DTS 默认无 cursor-win-id ->
++ * 无硬件光标平面 -> Xorg 只能画软件光标，CPU 忙时鼠标闪烁。
++ *
++ * 11-20 曾按官方 EVB1 给 vp0/vp1 配 CLUSTER0/CLUSTER1，但 RK3568 的
++ * Cluster 窗口只支持 AFBC，不支持线性格式；Xorg 硬件光标是线性
++ * ARGB8888，会被 vop2_plane_atomic_check 以
++ * "Unsupported linear format at Cluster0-win0" 拒绝，表现为鼠标闪烁。
++ *
++ * vp0 改用 ESMART0：它支持线性 RGB/YUV，且在 vp0 的默认 plane-mask
++ * 内（SMART0 是 primary，不能拿来当 cursor）。vp1 当前不接显示，
++ * 不再配 cursor；以后启用 vp1 时按当时 plane-mask 再选（双屏可用
++ * ESMART1，三屏时 Esmart1 归 vp2，需要另配）。
++ */
++&vp0 {
++	cursor-win-id = <ROCKCHIP_VOP2_ESMART0>;
++};
+diff --git a/kernel/arch/arm64/boot/dts/rockchip/rk3568-linux.dtsi b/kernel/arch/arm64/boot/dts/rockchip/rk3568-linux.dtsi
+index c7e3096450..85f34074fd 100644
+--- a/kernel/arch/arm64/boot/dts/rockchip/rk3568-linux.dtsi
++++ b/kernel/arch/arm64/boot/dts/rockchip/rk3568-linux.dtsi
+@@ -13,7 +13,7 @@ aliases {
+ 	};
+ 
+ 	chosen: chosen {
+-		bootargs = "earlycon=uart8250,mmio32,0xfe660000 console=ttyFIQ0 root=PARTUUID=614e0000-0000 rw rootwait";
++		bootargs = "earlycon=uart8250,mmio32,0xfe660000 console=ttyFIQ0 root=PARTUUID=614e0000-0000 rw rootwait ignore_loglevel module_blacklist=bcmdhd,dhd_static_buf";
+ 	};
+ 
+ 	fiq-debugger {
+diff --git a/kernel/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/kernel/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+index 0ba328774c..6d94baa96a 100644
+--- a/kernel/arch/arm64/boot/dts/rockchip/rk3568.dtsi
++++ b/kernel/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+@@ -1353,7 +1353,11 @@ gpu: gpu@fde60000 {
+ 		downdifferential = <10>;
+ 
+ 		clocks = <&scmi_clk 1>, <&cru CLK_GPU>;
+-		clock-names = "clk_mali", "clk_gpu";
++		/* 10-19 阶段二：第二时钟名 clk_gpu → bus。原厂 bifrost 用
++		 * of_clk_get(idx) 全取两钟，上游 panfrost 只按 "bus" 名取第二钟
++		 * （devm_clk_get_optional(dev,"bus")）→ 改名后 cru CLK_GPU 门控
++		 * 归位，GPU 寄存器时钟域在 probe 即使能。 */
++		clock-names = "clk_mali", "bus";
+ 		power-domains = <&power RK3568_PD_GPU>;
+ 		#cooling-cells = <2>;
+ 		operating-points-v2 = <&gpu_opp_table>;
+diff --git a/kernel/arch/arm64/configs/rockchip_linux_defconfig b/kernel/arch/arm64/configs/rockchip_linux_defconfig
+index aa0b39df35..74290044c0 100644
+--- a/kernel/arch/arm64/configs/rockchip_linux_defconfig
++++ b/kernel/arch/arm64/configs/rockchip_linux_defconfig
+@@ -422,6 +422,7 @@ CONFIG_USB_USBNET=y
+ CONFIG_USB_NET_QMI_WWAN=y
+ CONFIG_WL_ROCKCHIP=y
+ CONFIG_WIFI_BUILD_MODULE=y
++# CONFIG_BCMDHD is not set
+ CONFIG_AP6XXX=m
+ CONFIG_INPUT_FF_MEMLESS=y
+ CONFIG_INPUT_EVDEV=y
+@@ -566,22 +567,7 @@ CONFIG_DRM_DISPLAY_CONNECTOR=y
+ CONFIG_DRM_SII902X=y
+ CONFIG_DRM_DW_HDMI_I2S_AUDIO=y
+ CONFIG_DRM_DW_HDMI_CEC=y
+-CONFIG_MALI400=y
+-CONFIG_MALI450=y
+-# CONFIG_MALI400_PROFILING is not set
+-CONFIG_MALI_SHARED_INTERRUPTS=y
+-CONFIG_MALI_DT=y
+-CONFIG_MALI_DEVFREQ=y
+-CONFIG_MALI_MIDGARD=y
+-CONFIG_MALI_EXPERT=y
+-CONFIG_MALI_PLATFORM_THIRDPARTY=y
+-CONFIG_MALI_PLATFORM_THIRDPARTY_NAME="rk"
+-CONFIG_MALI_DEBUG=y
+-CONFIG_MALI_PWRSOFT_765=y
+-CONFIG_MALI_BIFROST=y
+-CONFIG_MALI_PLATFORM_NAME="rk"
+-CONFIG_MALI_BIFROST_EXPERT=y
+-CONFIG_MALI_BIFROST_DEBUG=y
++CONFIG_DRM_PANFROST=y
+ CONFIG_BACKLIGHT_CLASS_DEVICE=y
+ CONFIG_BACKLIGHT_PWM=y
+ CONFIG_ROCKCHIP_MULTI_RGA=y
+@@ -932,3 +918,13 @@ CONFIG_RCU_CPU_STALL_TIMEOUT=60
+ CONFIG_FUNCTION_TRACER=y
+ CONFIG_BLK_DEV_IO_TRACE=y
+ CONFIG_LKDTM=y
++# 10-19 RTC 修复（CHANGELOG 第二十九轮）：
++# 开机取时源从 rtc0(rk809-rtc, PMIC 无备份电池, 断电失忆出乱值)
++# 换到 rtc1(hym8563, 带纽扣电池, 断电走时精准, 已板验)。
++# 该配置仅影响"开机取时"一个动作；名字不匹配时静默退化为无 RTC 启动（不报错）。
++CONFIG_RTC_HCTOSYS_DEVICE="rtc1"
++# ⚠ 此处禁止添加 CONFIG_INIT_STACK_ALL_ZERO=y（CHANGELOG 第二十九轮实测结论）：
++# kmake 用预编译交叉 gcc10.3（prebuilts/gcc/.../aarch64-none-linux-gnu-）做
++# syncconfig，该编译器不支持 -ftrivial-auto-var-init=zero（gcc12+ 才有），
++# Kconfig 的 CC_HAS_AUTO_VAR_INIT_ZERO 判死 → 该行必被 kmake 剥掉，且历史固件
++# 构建期实际等效 NONE=y。裸 make（宿主 gcc13）能看到它，纯属上下文错觉。
+diff --git a/kernel/drivers/gpu/drm/drm_ioctl.c b/kernel/drivers/gpu/drm/drm_ioctl.c
+index 73818ffa01..0398356a83 100644
+--- a/kernel/drivers/gpu/drm/drm_ioctl.c
++++ b/kernel/drivers/gpu/drm/drm_ioctl.c
+@@ -122,6 +122,14 @@ int drm_getunique(struct drm_device *dev, void *data,
+ 
+ 	mutex_lock(&dev->master_mutex);
+ 	master = file_priv->master;
++	/* 10-19 fix: render-node clients have no master. With Rockchip's
++	 * CONFIG_DRM_IGNORE_IOTCL_PERMIT=y this ioctl reaches render nodes
++	 * unfiltered; fail gracefully instead of NULL-deref oops (+0x18).
++	 * (Xorg modesetting drmGetBusid on renderD129, see CHANGELOG r28) */
++	if (!master) {
++		mutex_unlock(&dev->master_mutex);
++		return -EINVAL;
++	}
+ 	if (u->unique_len >= master->unique_len) {
+ 		if (copy_to_user(u->unique, master->unique, master->unique_len)) {
+ 			mutex_unlock(&dev->master_mutex);
+diff --git a/kernel/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/kernel/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+index 8ab025d003..06ace89c4e 100644
+--- a/kernel/drivers/gpu/drm/panfrost/panfrost_devfreq.c
++++ b/kernel/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+@@ -142,12 +142,15 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
+ 		goto err_fini;
+ 	}
+ 	pfdevfreq->devfreq = devfreq;
++	DRM_DEV_INFO(dev, "probe-P3a: devfreq add ok\n");
+ 
+ 	cooling = of_devfreq_cooling_register(dev->of_node, devfreq);
+ 	if (IS_ERR(cooling))
+ 		DRM_DEV_INFO(dev, "Failed to register cooling device\n");
+-	else
++	else {
+ 		pfdevfreq->cooling = cooling;
++		DRM_DEV_INFO(dev, "probe-P3b: cooling register ok\n");
++	}
+ 
+ 	return 0;
+ 
+diff --git a/kernel/drivers/gpu/drm/panfrost/panfrost_device.c b/kernel/drivers/gpu/drm/panfrost/panfrost_device.c
+index c256929e85..941e6337be 100644
+--- a/kernel/drivers/gpu/drm/panfrost/panfrost_device.c
++++ b/kernel/drivers/gpu/drm/panfrost/panfrost_device.c
+@@ -55,6 +55,7 @@ static int panfrost_clk_init(struct panfrost_device *pfdev)
+ 	err = clk_prepare_enable(pfdev->clock);
+ 	if (err)
+ 		return err;
++	dev_info(pfdev->dev, "probe-P1: clk_mali enabled\n");
+ 
+ 	pfdev->bus_clock = devm_clk_get_optional(pfdev->dev, "bus");
+ 	if (IS_ERR(pfdev->bus_clock)) {
+@@ -71,6 +72,7 @@ static int panfrost_clk_init(struct panfrost_device *pfdev)
+ 		err = clk_prepare_enable(pfdev->bus_clock);
+ 		if (err)
+ 			goto disable_clock;
++		dev_info(pfdev->dev, "probe-P2: bus(clk_gpu) enabled\n");
+ 	}
+ 
+ 	return 0;
+@@ -224,6 +226,7 @@ int panfrost_device_init(struct panfrost_device *pfdev)
+ 			dev_err(pfdev->dev, "devfreq init failed %d\n", err);
+ 		goto out_clk;
+ 	}
++	dev_info(pfdev->dev, "probe-P3: devfreq init ok\n");
+ 
+ 	/* OPP will handle regulators */
+ 	if (!pfdev->pfdevfreq.opp_of_table_added) {
+@@ -237,10 +240,12 @@ int panfrost_device_init(struct panfrost_device *pfdev)
+ 		dev_err(pfdev->dev, "reset init failed %d\n", err);
+ 		goto out_regulator;
+ 	}
++	dev_info(pfdev->dev, "probe-P4: reset deassert ok\n");
+ 
+ 	err = panfrost_pm_domain_init(pfdev);
+ 	if (err)
+ 		goto out_reset;
++	dev_info(pfdev->dev, "probe-P5: pm_domain ok\n");
+ 
+ 	res = platform_get_resource(pfdev->pdev, IORESOURCE_MEM, 0);
+ 	pfdev->iomem = devm_ioremap_resource(pfdev->dev, res);
+@@ -249,6 +254,7 @@ int panfrost_device_init(struct panfrost_device *pfdev)
+ 		err = PTR_ERR(pfdev->iomem);
+ 		goto out_pm_domain;
+ 	}
++	dev_info(pfdev->dev, "probe-P6: ioremap ok\n");
+ 
+ 	err = panfrost_gpu_init(pfdev);
+ 	if (err)
+diff --git a/kernel/drivers/gpu/drm/panfrost/panfrost_gpu.c b/kernel/drivers/gpu/drm/panfrost/panfrost_gpu.c
+index 107ad2d764..ae5498d6ec 100644
+--- a/kernel/drivers/gpu/drm/panfrost/panfrost_gpu.c
++++ b/kernel/drivers/gpu/drm/panfrost/panfrost_gpu.c
+@@ -353,9 +353,11 @@ int panfrost_gpu_init(struct panfrost_device *pfdev)
+ {
+ 	int err, irq;
+ 
++	dev_info(pfdev->dev, "probe-P7: gpu_init enter (pre-soft-reset)\n");
+ 	err = panfrost_gpu_soft_reset(pfdev);
+ 	if (err)
+ 		return err;
++	dev_info(pfdev->dev, "probe-P8: soft reset ok\n");
+ 
+ 	panfrost_gpu_init_features(pfdev);
+ 

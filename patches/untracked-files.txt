@@ -1,0 +1,7 @@
+buildroot/package/glibc/2.37-2-g9f8513dc64119a424b312db97cef5d87d376defa/0002-manual-run-makeinfo-under-UTF-8-locale.patch
+buildroot/package/pkgconf/0003-libpkgconf-do-not-escape-non-ASCII-bytes-in-fragment_quote.patch
+debian/overlay/etc/init.d/.usb_config
+debian/overlay/etc/lightdm/lightdm-gtk-greeter.conf
+debian/overlay/usr/bin/adbd
+debian/overlay/usr/bin/psplash
+debian/overlay/usr/share/backgrounds/aurora.jpg
